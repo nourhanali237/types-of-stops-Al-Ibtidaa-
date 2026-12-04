@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types of Stops in Tajweed</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Uthmani font (KFGQPC Uthmanic Script HAFS) =====
+   Put the font file next to this HTML file and name it  UthmanicHafs.ttf
+   (or UthmanicHafs.woff2). If it is installed on the computer it is used automatically. */
+@font-face{
+  font-family:"UthmanicHafs";
+  src: local("KFGQPC Uthmanic Script HAFS"),
+       local("KFGQPC Uthmanic Script Hafs"),
+       local("UthmanicHafs1 Ver09"),
+       local("UthmanicHafs1 Ver18"),
+       url("UthmanicHafs.woff2") format("woff2"),
+       url("UthmanicHafs.ttf") format("truetype");
+  font-display:swap;
+}
+
+:root{
+  --bg:#FBF7EE; --navy:#1F2A44; --navy-2:#3D4A6B; --navy-3:#4A5A80;
+  --purple:#7A63B8; --purple-soft:#BDB2DA; --purple-bg:#EEE9F6;
+  --sage:#A9C2A5; --sage-dark:#5E8A63; --sand:#DDD3B0;
+  --ar:"UthmanicHafs","KFGQPC Uthmanic Script HAFS","Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;
+  --bar:4.4rem;
+  --shadow:0 .4rem 1.2rem rgba(31,42,68,.12);
+  --ease:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,2.3vmin,28px);height:100%}
+body{
+  margin:0;height:100%;overflow:hidden;background:var(--navy);color:var(--navy);
+  font-family:"Lato","Segoe UI",Arial,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased;
+}
+
+.ar{
+  font-family:var(--ar);direction:rtl;unicode-bidi:isolate;line-height:1.85;font-weight:400;
+  font-feature-settings:"liga" 1,"calt" 1,"mark" 1,"mkmk" 1;font-variant-ligatures:normal;text-rendering:optimizeLegibility;
+}
+.hl{color:var(--purple)}
+
+/* ===== Deck & transitions ===== */
+.deck{position:fixed;inset:0;overflow:hidden}
+.slide{
+  position:absolute;inset:0;padding:3vh 5vw calc(var(--bar) + 1vh);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:var(--bg);overflow-y:auto;overflow-x:hidden;
+  transform:translateX(100%);opacity:0;visibility:hidden;
+  transition:transform .8s var(--ease),opacity .6s ease,visibility 0s linear .8s;
+}
+.slide.active{transform:none;opacity:1;visibility:visible;transition:transform .8s var(--ease),opacity .6s ease,visibility 0s}
+.slide.before{transform:translateX(-35%);opacity:0}   /* leaves toward the left, as the next one arrives from the right */
+.slide.after{transform:translateX(100%);opacity:0}
+.slide.dark{background:var(--navy);color:#fff}
+.in{width:min(1300px,100%);margin:auto}
+
+/* gentle staggered entrance of each slide's content */
+.slide.active .in>*{animation:rise .7s .25s both cubic-bezier(.2,.8,.2,1)}
+.slide.active .in>*:nth-child(2){animation-delay:.35s}
+.slide.active .in>*:nth-child(3){animation-delay:.45s}
+.slide.active .in>*:nth-child(4){animation-delay:.55s}
+.slide.active .in>*:nth-child(5){animation-delay:.65s}
+.slide.active .in>*:nth-child(6){animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(2.2vh)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.active{transition:none}.slide.active .in>*{animation:none}}
+
+/* ===== Type ===== */
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.95rem;font-weight:900;color:var(--sage-dark);margin:0 0 1.2vh}
+.dark .eyebrow{color:var(--sage)}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:0 0 .5em;font-weight:900;line-height:1.1}
+h2{font-size:clamp(2rem,4.6vw,3.8rem);margin:0 0 .45em;font-weight:900;line-height:1.2}
+h3{font-size:clamp(1.4rem,2.8vw,2.3rem);margin:0 0 1.6vh;font-weight:700;line-height:1.3}
+.lead{font-size:clamp(1.2rem,2.2vw,1.9rem);color:var(--navy-2);margin:0 auto;max-width:44rem}
+.dark .lead,.hero .lead{color:var(--purple-soft)}
+.big-ar{font-size:min(20vh,15vw);color:var(--purple);line-height:1.6;margin:0}
+.star{width:min(14vh,22vw);margin:0 auto 3vh;display:block}
+.pill{display:inline-block;background:var(--sage-dark);color:#fff;font-weight:700;font-size:1.3rem;padding:.55em 1.8em;border-radius:999px}
+
+/* ===== Cards & rows ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2vw;margin:3vh auto 0;max-width:62rem}
+.card{background:var(--purple-bg);border:1px solid rgba(122,99,184,.2);border-radius:1.4rem;box-shadow:var(--shadow);padding:4vh 2vw}
+.card .num{width:3.6rem;height:3.6rem;border-radius:50%;margin:0 auto 1.8vh;display:grid;place-items:center;font-weight:900;font-size:1.8rem;background:var(--sage)}
+.card.alt .num{background:var(--purple-soft)}
+.card h4{margin:0 0 .3em;font-size:clamp(1.4rem,2.4vw,2.1rem)}
+.card p{margin:0;color:var(--navy-3);font-size:clamp(1.1rem,1.8vw,1.6rem)}
+.rows{display:grid;gap:1.6vh;max-width:62rem;margin:3vh auto 0}
+.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;border-radius:1.1rem;padding:2.2vh 2.2vw;font-weight:700;font-size:clamp(1.2rem,2.3vw,2rem);box-shadow:var(--shadow);background:#DAD3E6}
+.row.g{background:#CBD7C8}
+.row .arrow{color:var(--purple);font-weight:900}
+.row>span:first-child{text-align:left}
+.row>span:last-child{text-align:right}
+
+/* ===== Reveal ===== */
+button{font-family:inherit;cursor:pointer}
+.reveal{border:0;background:var(--sage-dark);color:#fff;font-weight:700;font-size:clamp(1.05rem,1.7vw,1.5rem);padding:.6em 1.6em;border-radius:999px;transition:.2s;box-shadow:0 .25rem .7rem rgba(94,138,99,.4)}
+.reveal:hover{transform:translateY(-2px);background:#4e7853}
+button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.hidden-panel{visibility:hidden;opacity:0;transform:translateY(1.5vh);transition:.4s ease}
+.hidden-panel.show{visibility:visible;opacity:1;transform:none}
+.controls{margin:1.6vh 0 .8vh}
+.answer-pill{display:inline-block;background:var(--sage);border:1px solid rgba(94,138,99,.45);border-radius:1.2rem;padding:.7em 1.8em;font-weight:900;font-size:clamp(1.5rem,3vw,2.6rem);box-shadow:var(--shadow);margin-top:1.5vh}
+.think .q{font-size:clamp(1.8rem,4vw,3.4rem);font-weight:900;max-width:52rem;margin:0 auto 4vh;line-height:1.3}
+
+/* ===== Rule slides ===== */
+.word-card{background:var(--purple-bg);border:1px solid rgba(122,99,184,.2);border-radius:1.6rem;box-shadow:var(--shadow);padding:0 4vw;width:min(56rem,92vw);margin:0 auto}
+.word-card .ar{display:block;font-size:min(15vh,12vw);line-height:1.7;color:var(--navy)}
+.read-box{background:var(--sage);border:1px solid rgba(94,138,99,.4);border-radius:1.6rem;box-shadow:var(--shadow);padding:1vh 3vw 1.6vh;width:min(56rem,92vw);margin:0 auto}
+.read-box .lbl{display:block;font-size:clamp(.95rem,1.4vw,1.25rem);color:var(--navy-2);font-weight:700;letter-spacing:.04em}
+.read-box .ar{display:block;font-size:min(9.5vh,8vw);line-height:1.6}
+.read-box .tr{display:block;font-style:italic;font-size:clamp(1.1rem,1.9vw,1.7rem);color:var(--navy-2)}
+.ref{font-size:clamp(.95rem,1.4vw,1.25rem);color:var(--navy-3);margin:1.2vh 0 0}
+.exception .eyebrow{color:var(--purple)}
+.inl{font-size:1.4em;line-height:1}
+
+/* quick check */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2vw;margin-top:2vh}
+.check{background:var(--purple-bg);border:1px solid rgba(122,99,184,.2);border-radius:1.4rem;box-shadow:var(--shadow);padding:1vh 1vw 2vh}
+.check>.ar{display:block;font-size:min(10vh,7vw)}
+.check .read-box{width:auto;padding:.4vh 1vw 1vh;border-radius:1.1rem}
+.check .read-box .ar{font-size:min(8vh,5.4vw)}
+.check .controls{margin:.5vh 0 1.4vh}
+
+/* quiz */
+.q-card{width:min(54rem,100%);margin:0 auto}
+.q-card h3{margin-bottom:3vh;font-size:clamp(1.5rem,3.1vw,2.6rem)}
+.q-card h3 .ar{font-size:1.5em;line-height:1.3;vertical-align:middle}
+.opts{display:grid;gap:1.8vh}
+.opt{display:flex;align-items:center;gap:1.2rem;width:100%;text-align:left;background:var(--purple-bg);border:3px solid transparent;border-radius:1.1rem;padding:1.3vh 1.4vw;font-size:clamp(1.2rem,2.3vw,2rem);color:var(--navy);font-weight:700;box-shadow:0 .15rem .4rem rgba(31,42,68,.1);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--purple-soft);transform:translateX(4px)}
+.opt .letter{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--purple-soft);display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.opt .txt{flex:1}
+.opt .txt .ar{font-size:1.7em;line-height:1.5;display:inline-block}
+.opt:disabled{cursor:default}
+.opt.correct{background:#DCE8D9;border-color:var(--sage-dark)}
+.opt.correct .letter{background:var(--sage-dark);color:#fff}
+.opt.wrong{background:#F6E1E1;border-color:#C98B8B}
+.opt.wrong .letter{background:#C98B8B;color:#fff}
+.q-foot{margin-top:2.6vh;min-height:3.4rem}
+.verdict{display:inline-block;background:var(--sage-dark);color:#fff;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.5rem);padding:.55em 1.6em;border-radius:999px}
+.score{font-weight:900;font-size:1.4rem;color:var(--navy-2);margin:1.5vh 0 0;min-height:1.6rem}
+.celebrate{margin-top:2.5vh;font-size:clamp(1.6rem,3.4vw,2.8rem);font-weight:900;color:var(--sage-dark)}
+
+/* ===== Bottom bar ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:10;display:flex;align-items:center;gap:1.2rem;padding:0 2.2vw;color:var(--navy);transition:color .6s}
+body.on-dark .bar{color:#fff}
+.nav-btn{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:1.7rem;line-height:1;display:grid;place-items:center;box-shadow:0 .2rem .6rem rgba(31,42,68,.3);transition:.2s}
+.nav-btn:hover:not(:disabled){transform:scale(1.08);background:#6a54a6}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.progress{flex:1;height:.45rem;border-radius:999px;background:rgba(122,99,184,.25);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--purple);border-radius:999px;transition:width .8s var(--ease)}
+body.on-dark .progress{background:rgba(255,255,255,.25)}
+body.on-dark .progress i{background:var(--purple-soft)}
+.count{flex:none;font-weight:900;font-size:1.1rem;min-width:4.6rem;text-align:center;font-variant-numeric:tabular-nums}
+.fs{background:transparent;color:inherit;box-shadow:none;border:2px solid currentColor;width:2.6rem;height:2.6rem;font-size:1.2rem;opacity:.7}
+.fs:hover{opacity:1}
+
+@media print{
+  body{overflow:visible;height:auto}.deck{position:static}.bar{display:none}
+  .slide{position:relative;inset:auto;min-height:100vh;transform:none!important;opacity:1!important;visibility:visible!important;break-after:page}
+  .hidden-panel{visibility:visible;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+<!-- 1 Title -->
+<section class="slide dark">
+  <div class="in">
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill="#BDB2DA"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+    <h1>Types of Stops in Tajweed</h1>
+    <p class="lead" style="margin-bottom:4vh">Al-Ibtidaa’ &nbsp;•&nbsp; Stopping Rules &nbsp;•&nbsp; Hamzat-ul-Wasl</p>
+    <span class="pill">Tajweed Lesson</span>
+  </div>
+</section>
+
+<!-- 2 Today we will learn -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Today we will learn</p>
+    <h2>Three ideas, one at a time</h2>
+    <div class="cards">
+      <div class="card"><div class="num">1</div><h4>Al-Ibtidaa’</h4><p>Starting again</p></div>
+      <div class="card alt"><div class="num">2</div><h4>Stopping rules</h4><p>The last letter becomes Sakin </p></div>
+      <div class="card"><div class="num">3</div><h4>Hamzat-ul-Wasl</h4><p>Starting with a silent letter</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Section 1 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Section 1</p>
+    <h2>Al-Ibtidaa’ &nbsp;=&nbsp; Beginning</h2>
+    <div class="ar big-ar" lang="ar">الابتداء</div>
+    <p class="lead">Starting recitation again after stopping</p>
+  </div>
+</section>
+
+<!-- 4 Two kinds -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Two kinds of stopping</p>
+    <h2>Why did we stop?</h2>
+    <div class="cards" style="max-width:48rem">
+      <div class="card"><div class="num" aria-hidden="true">II</div><h4>Stop to rest</h4><p>Take a breath</p></div>
+      <div class="card alt"><div class="num" aria-hidden="true">✓</div><h4>Stop because it ended</h4><p>The recitation is finished</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Think first -->
+<section class="slide">
+  <div class="in think">
+    <p class="eyebrow">Think first</p>
+    <p class="q">After a short breath, do we start from the very beginning again?</p>
+    <button class="reveal" data-target="think-ans" aria-expanded="false">Reveal the answer</button>
+    <div id="think-ans" class="hidden-panel"><div class="answer-pill">No — we simply continue</div></div>
+  </div>
+</section>
+
+<!-- 6 Important rule -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">The important rule</p>
+    <h2>How do we begin again?</h2>
+    <div class="rows">
+      <div class="row"><span>New recitation</span><span class="arrow" aria-hidden="true">→</span><span>Istiaadhah + Basmalah</span></div>
+      <div class="row g"><span>Short pause for breath</span><span class="arrow" aria-hidden="true">→</span><span>Continue without repeating them</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Section 2 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Section 2</p>
+    <h2 style="max-width:48rem;margin-inline:auto">When we stop, the last letter becomes Sakin</h2>
+    <svg class="star" style="width:min(8vh,14vw);margin-top:4vh" viewBox="0 0 100 100" aria-hidden="true"><g fill="#BDB2DA"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+  </div>
+</section>
+
+<!-- 8 Rule 1 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 1</p>
+    <h3>Two fathas → one fathah + alif</h3>
+    <div class="word-card"><span class="ar" lang="ar">يَتِيمًا</span></div>
+    <div class="controls"><button class="reveal" data-target="r1" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r1" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">يَتِيمَا</span><span class="tr">ya-tee-maa</span></div>
+    <p class="ref">Surah Ad-Duhaa • Ayah 6 (93:6)</p>
+  </div>
+</section>
+
+<!-- 9 Exception -->
+<section class="slide exception">
+  <div class="in">
+    <p class="eyebrow">The exception</p>
+    <h3>Two fathas on a taa’ marbootah → silent haa</h3>
+    <div class="word-card"><span class="ar" lang="ar">رَاضِيَةً</span></div>
+    <div class="controls"><button class="reveal" data-target="r-ex" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r-ex" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">رَاضِيَهْ</span><span class="tr">raa-di-yah</span></div>
+    <p class="ref">Surah Al-Fajr • Ayah 28 (89:28)</p>
+  </div>
+</section>
+
+<!-- 10 Rule 2 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 2</p>
+    <h3>Taa’ marbootah (<span class="ar inl" lang="ar">ة</span>) → silent haa (<span class="ar inl" lang="ar">هْ</span>)</h3>
+    <div class="word-card"><span class="ar" lang="ar">ٱلْقَارِعَةُ</span></div>
+    <div class="controls"><button class="reveal" data-target="r2" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r2" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">ٱلْقَارِعَهْ</span><span class="tr">al-qaa-ri-‘ah</span></div>
+    <p class="ref">Surah Al-Qari‘ah • Ayah 1 (101:1)</p>
+  </div>
+</section>
+
+<!-- 11 Rule 3 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 3</p>
+    <h3>Small waw or yaa → dropped, the haa becomes silent</h3>
+    <div class="word-card"><span class="ar" lang="ar">لَّهُۥ</span></div>
+    <div class="controls"><button class="reveal" data-target="r3" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r3" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">لَّهْ</span><span class="tr">lah</span></div>
+    <p class="ref">Surah Al-Ikhlas • Ayah 4 (112:4)</p>
+  </div>
+</section>
+
+<!-- 12 Rule 4 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 4</p>
+    <h3>Madd letter: short when continuing → full madd when stopping</h3>
+    <div class="word-card"><span class="ar" lang="ar">فِى</span></div>
+    <div class="controls"><button class="reveal" data-target="r4" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r4" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">فِي</span><span class="tr">fee (2 counts) &nbsp;•&nbsp; continuing: fil-bilaad (short)</span></div>
+    <p class="ref">Surah Al-Fajr • Ayah 8 (89:8)</p>
+  </div>
+</section>
+
+<!-- 13 Rule 4 small alif -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 4 &nbsp;•&nbsp; Small alif</p>
+    <h3>Small alif (<span class="ar inl" lang="ar">ٰ</span> / <span class="ar inl" lang="ar">ىٰ</span>) → read as a full alif</h3>
+    <div class="word-card"><span class="ar" lang="ar">فَهَدَىٰ</span></div>
+    <div class="controls"><button class="reveal" data-target="r4b" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r4b" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">فَهَدَا</span><span class="tr">fa-ha-daa &nbsp;(2 counts)</span></div>
+    <p class="ref">Surah Ad-Duhaa • Ayah 7 (93:7)</p>
+  </div>
+</section>
+
+<!-- 14 Rule 5 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Stopping rule 5</p>
+    <h3>Shaddah → keep the doubled letter clear</h3>
+    <div class="word-card"><span class="ar" lang="ar">ٱلصَّمَدُ</span></div>
+    <div class="controls"><button class="reveal" data-target="r5" aria-expanded="false">? &nbsp;When stopping…</button></div>
+    <div id="r5" class="hidden-panel read-box"><span class="lbl">When stopping, read:</span><span class="ar" lang="ar">ٱلصَّمَدْ</span><span class="tr">as-sam-mad</span></div>
+    <p class="ref">Surah Al-Ikhlas • Ayah 2 (112:2)</p>
+  </div>
+</section>
+
+<!-- 15 Remember -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Remember</p>
+    <h2 style="max-width:46rem;margin-inline:auto">Do not stop in the middle of a word</h2>
+    <svg class="star" style="width:min(8vh,14vw);margin-top:4vh" viewBox="0 0 100 100" aria-hidden="true"><g fill="#A9C2A5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+  </div>
+</section>
+
+<!-- 16 Quick check -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Quick check</p>
+    <h2>What happens when we stop?</h2>
+    <div class="checks">
+      <div class="check">
+        <span class="ar" lang="ar">يَتِيمًا</span>
+        <div class="controls"><button class="reveal" data-target="c1" aria-expanded="false">?</button></div>
+        <div id="c1" class="hidden-panel read-box"><span class="ar" lang="ar">يَتِيمَا</span><span class="tr">ya-tee-maa</span></div>
+      </div>
+      <div class="check">
+        <span class="ar" lang="ar">ٱلْقَارِعَةُ</span>
+        <div class="controls"><button class="reveal" data-target="c2" aria-expanded="false">?</button></div>
+        <div id="c2" class="hidden-panel read-box"><span class="ar" lang="ar">ٱلْقَارِعَهْ</span><span class="tr">al-qaa-ri-‘ah</span></div>
+      </div>
+      <div class="check">
+        <span class="ar" lang="ar">ٱلصَّمَدُ</span>
+        <div class="controls"><button class="reveal" data-target="c3" aria-expanded="false">?</button></div>
+        <div id="c3" class="hidden-panel read-box"><span class="ar" lang="ar">ٱلصَّمَدْ</span><span class="tr">as-sam-mad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 Section 3 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Section 3</p>
+    <h2 style="max-width:48rem;margin-inline:auto">We cannot begin with a Sakin letter</h2>
+    <svg class="star" style="width:min(8vh,14vw);margin-top:4vh" viewBox="0 0 100 100" aria-hidden="true"><g fill="#BDB2DA"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></svg>
+  </div>
+</section>
+
+<!-- 18 Hamzat-ul-Wasl intro -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Hamzat-ul-Wasl</p>
+    <div class="ar big-ar" lang="ar">همزة الوصل</div>
+    <h2>Hamzat-ul-Wasl helps us start the word</h2>
+    <p class="lead">A hamzah added at the beginning of some words, to help us pronounce the first silent letter.</p>
+  </div>
+</section>
+
+<!-- 19 Wasl rule 1 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Hamzat-ul-Wasl &nbsp;•&nbsp; Rule 1</p>
+    <h3>The definite article Al- → Fathah</h3>
+    <div class="word-card"><span class="ar" lang="ar"><span class="hl">ٱ</span>لْحَمْدُ</span></div>
+    <div class="controls"><button class="reveal" data-target="w1" aria-expanded="false">? &nbsp;When starting…</button></div>
+    <div id="w1" class="hidden-panel read-box"><span class="lbl">When starting, read:</span><span class="ar" lang="ar">أَلْحَمْدُ</span><span class="tr">al-hamdu</span></div>
+    <p class="ref">Surah Al-Fatihah • Ayah 2 (1:2)</p>
+  </div>
+</section>
+
+<!-- 20 Wasl rule 2 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Hamzat-ul-Wasl &nbsp;•&nbsp; Rule 2</p>
+    <h3>3rd letter has Fathah or Kasrah → Hamzat-ul-Wasl takes Kasrah</h3>
+    <div class="word-card"><span class="ar" lang="ar">ٱهْ<span class="hl">دِ</span>نَا</span></div>
+    <div class="controls"><button class="reveal" data-target="w2" aria-expanded="false">? &nbsp;When starting…</button></div>
+    <div id="w2" class="hidden-panel read-box"><span class="lbl">When starting, read:</span><span class="ar" lang="ar">إِهْدِنَا</span><span class="tr">ih-di-naa</span></div>
+    <p class="ref">Surah Al-Fatihah • Ayah 6 (1:6)</p>
+  </div>
+</section>
+
+<!-- 21 Wasl rule 3 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Hamzat-ul-Wasl &nbsp;•&nbsp; Rule 3</p>
+    <h3>3rd letter has Dammah → Hamzat-ul-Wasl takes Dammah</h3>
+    <div class="word-card"><span class="ar" lang="ar">ٱدْ<span class="hl">خُ</span>لِى</span></div>
+    <div class="controls"><button class="reveal" data-target="w3" aria-expanded="false">? &nbsp;When starting…</button></div>
+    <div id="w3" class="hidden-panel read-box"><span class="lbl">When starting, read:</span><span class="ar" lang="ar">أُدْخُلِى</span><span class="tr">ud-khu-lee</span></div>
+    <p class="ref">Surah Al-Fajr • Ayah 30 (89:30)</p>
+  </div>
+</section>
+
+<!-- 22 Summary -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Summary</p>
+    <h2>Three rules to remember</h2>
+    <div class="rows">
+      <div class="row g"><span>Al-</span><span class="arrow" aria-hidden="true">→</span><span>Fathah</span></div>
+      <div class="row"><span>Fathah / Kasrah on the 3rd letter</span><span class="arrow" aria-hidden="true">→</span><span>Kasrah</span></div>
+      <div class="row g"><span>Dammah on the 3rd letter</span><span class="arrow" aria-hidden="true">→</span><span>Dammah</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23-27 Quiz -->
+<section class="slide">
+  <div class="in q-card" data-correct="1">
+    <p class="eyebrow">Question 1 of 5</p>
+    <h3>Al-Ibtidaa’ means…</h3>
+    <div class="opts">
+      <button class="opt"><span class="letter">A</span><span class="txt">Stopping</span></button>
+      <button class="opt"><span class="letter">B</span><span class="txt">Beginning</span></button>
+      <button class="opt"><span class="letter">C</span><span class="txt">Breathing</span></button>
+    </div>
+    <div class="q-foot"><button class="reveal show-ans">Show answer</button></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in q-card" data-correct="2">
+    <p class="eyebrow">Question 2 of 5</p>
+    <h3>We stop on <span class="ar" lang="ar">يَتِيمًا</span> — what do we read?</h3>
+    <div class="opts">
+      <button class="opt"><span class="letter">A</span><span class="txt"><span class="ar" lang="ar">يَتِيمْ</span></span></button>
+      <button class="opt"><span class="letter">B</span><span class="txt"><span class="ar" lang="ar">يَتِيمًا</span></span></button>
+      <button class="opt"><span class="letter">C</span><span class="txt"><span class="ar" lang="ar">يَتِيمَا</span></span></button>
+    </div>
+    <div class="q-foot"><button class="reveal show-ans">Show answer</button></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in q-card" data-correct="0">
+    <p class="eyebrow">Question 3 of 5</p>
+    <h3>Stopping on a taa’ marbootah (<span class="ar" lang="ar">ة</span>) — it becomes…</h3>
+    <div class="opts">
+      <button class="opt"><span class="letter">A</span><span class="txt">A silent haa (<span class="ar inl" lang="ar">هْ</span>)</span></button>
+      <button class="opt"><span class="letter">B</span><span class="txt">A taa (<span class="ar inl" lang="ar">تْ</span>)</span></button>
+      <button class="opt"><span class="letter">C</span><span class="txt">An alif (<span class="ar inl" lang="ar">ا</span>)</span></button>
+    </div>
+    <div class="q-foot"><button class="reveal show-ans">Show answer</button></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in q-card" data-correct="1">
+    <p class="eyebrow">Question 4 of 5</p>
+    <h3>Hamzat-ul-Wasl before a 3rd letter with Kasrah takes…</h3>
+    <div class="opts">
+      <button class="opt"><span class="letter">A</span><span class="txt">Fathah</span></button>
+      <button class="opt"><span class="letter">B</span><span class="txt">Kasrah</span></button>
+      <button class="opt"><span class="letter">C</span><span class="txt">Dammah</span></button>
+    </div>
+    <div class="q-foot"><button class="reveal show-ans">Show answer</button></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in q-card" data-correct="2">
+    <p class="eyebrow">Question 5 of 5</p>
+    <h3>Hamzat-ul-Wasl before a 3rd letter with Dammah takes…</h3>
+    <div class="opts">
+      <button class="opt"><span class="letter">A</span><span class="txt">Fathah</span></button>
+      <button class="opt"><span class="letter">B</span><span class="txt">Kasrah</span></button>
+      <button class="opt"><span class="letter">C</span><span class="txt">Dammah</span></button>
+    </div>
+    <div class="q-foot"><button class="reveal show-ans">Show answer</button></div>
+  </div>
+</section>
+
+<!-- 28 Review -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Review</p>
+    <h2>What we learned today</h2>
+    <div class="rows">
+      <div class="row g"><span>Al-Ibtidaa’</span><span class="arrow" aria-hidden="true">=</span><span>Starting again</span></div>
+      <div class="row"><span>Stopping</span><span class="arrow" aria-hidden="true">=</span><span>The last letter becomes Sakin</span></div>
+      <div class="row g"><span>Hamzat-ul-Wasl</span><span class="arrow" aria-hidden="true">=</span><span>Helps us begin with a silent letter</span></div>
+    </div>
+    <p class="celebrate">Masha’Allah! You did a great job!</p>
+    <p class="score" id="score" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<!-- Bottom navigation -->
+<nav class="bar" aria-label="Slide navigation">
+  <button class="nav-btn" id="prev" aria-label="Previous slide">‹</button>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <span class="count" id="count">1 / 28</span>
+  <button class="nav-btn fs" id="fs" aria-label="Full screen" title="Full screen">⛶</button>
+  <button class="nav-btn" id="next" aria-label="Next slide">›</button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length, cur = 0;
+  var prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  var prog = document.getElementById('prog'), count = document.getElementById('count');
+
+  function go(n){
+    n = Math.max(0, Math.min(N - 1, n));
+    cur = n;
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === n);
+      s.classList.toggle('before', k < n);
+      s.classList.toggle('after', k > n);
+      s.setAttribute('aria-hidden', k !== n);
+      if ('inert' in s) s.inert = (k !== n);
+      if (k === n) s.scrollTop = 0;
+    });
+    document.body.classList.toggle('on-dark', slides[n].classList.contains('dark'));
+    prog.style.width = (N > 1 ? n / (N - 1) * 100 : 100) + '%';
+    count.textContent = (n + 1) + ' / ' + N;
+    prevB.disabled = n === 0; nextB.disabled = n === N - 1;
+    try { history.replaceState(null, '', '#' + (n + 1)); } catch(e){}
+  }
+  function next(){ go(cur + 1); }
+  function prev(){ go(cur - 1); }
+
+  prevB.addEventListener('click', prev);
+  nextB.addEventListener('click', next);
+
+  /* Keyboard: → next, ← previous. Enter / ↓ reveals the answer on the current slide. */
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { go(0); }
+    else if (k === 'End') { go(N - 1); }
+    else if ((k === 'Enter' || k === 'ArrowDown') && e.target.tagName !== 'BUTTON') {
+      var b = slides[cur].querySelector('.reveal:not([data-done])');
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  });
+
+  /* Swipe on touch screens */
+  var sx = null, sy = null;
+  document.getElementById('deck').addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  document.getElementById('deck').addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? next() : prev(); }
+    sx = sy = null;
+  }, {passive:true});
+
+  /* Full screen */
+  document.getElementById('fs').addEventListener('click', function(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  });
+
+  /* Reveal buttons */
+  document.querySelectorAll('.reveal[data-target]').forEach(function(btn){
+    btn.dataset.label = btn.innerHTML;
+    btn.addEventListener('click', function(){
+      var panel = document.getElementById(btn.dataset.target);
+      var open = panel.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open);
+      btn.innerHTML = open ? 'Hide' : btn.dataset.label;
+      if (open) btn.dataset.done = '1'; else delete btn.dataset.done;
+    });
+  });
+
+  /* Quiz */
+  var answered = 0, right = 0, scoreEl = document.getElementById('score');
+  function finish(card, chosen){
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    var correct = +card.dataset.correct;
+    card.querySelectorAll('.opt').forEach(function(o, i){
+      o.disabled = true;
+      if (i === correct) o.classList.add('correct');
+      if (chosen !== null && i === chosen && i !== correct) o.classList.add('wrong');
+    });
+    card.querySelector('.q-foot').innerHTML = '<span class="verdict">✓ &nbsp;Answer: ' + 'ABC'[correct] + '</span>';
+    if (chosen !== null){
+      answered++; if (chosen === correct) right++;
+      scoreEl.textContent = 'Quiz score: ' + right + ' / ' + answered;
+    }
+  }
+  document.querySelectorAll('.q-card').forEach(function(card){
+    card.querySelectorAll('.opt').forEach(function(o, i){ o.addEventListener('click', function(){ finish(card, i); }); });
+    var show = card.querySelector('.show-ans');
+    if (show) show.addEventListener('click', function(){ finish(card, null); });
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  slides.forEach(function(s){ s.style.transition = 'none'; });
+  go(isNaN(start) ? 0 : start - 1);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ slides.forEach(function(s){ s.style.transition = ''; }); }); });
+})();
+</script>
+</body>
+</html>
